@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+:root {
+  --ss-bg: #faf8f5;
+  --ss-surface: #ffffff;
+  --ss-surface-elevated: #f3efe9;
+  --ss-border: #e6dfd5;
+  --ss-text: #141210;
+  --ss-text-muted: #6c655d;
+  --ss-accent: #9a6b4c;
+  --ss-accent-contrast: #ffffff;
+  --ss-accent-soft: rgba(154, 107, 76, 0.12);
+  --ss-radius-card: 12px;
+  --ss-radius-btn: 9999px;
+  --ss-font-display: 'Playfair Display', Georgia, serif;
+  --ss-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ss-shadow-card: 0 10px 30px -12px rgba(20, 18, 16, 0.08);
+  --ss-shadow-elevated: 0 24px 60px -15px rgba(20, 18, 16, 0.14);
+}
+
+/* Theme 01: Editorial Luxury (Default) */
+[data-theme='editorial'] {
+  --ss-bg: #faf8f5;
+  --ss-surface: #ffffff;
+  --ss-surface-elevated: #f2ece3;
+  --ss-border: #e5ded3;
+  --ss-text: #141210;
+  --ss-text-muted: #6a635b;
+  --ss-font-display: 'Playfair Display', Georgia, serif;
+  --ss-font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --ss-shadow-card: 0 10px 30px -12px rgba(20, 18, 16, 0.08);
+  --ss-shadow-elevated: 0 24px 60px -15px rgba(20, 18, 16, 0.14);
+}
+
+/* Theme 02: Modern Minimal */
+[data-theme='minimal'] {
+  --ss-bg: #ffffff;
+  --ss-surface: #f8f9fb;
+  --ss-surface-elevated: #eef0f4;
+  --ss-border: #e2e5ec;
+  --ss-text: #0b0d12;
+  --ss-text-muted: #5d6473;
+  --ss-font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --ss-font-sans: 'Inter', -apple-system, sans-serif;
+  --ss-shadow-card: 0 4px 20px -6px rgba(11, 13, 18, 0.06);
+  --ss-shadow-elevated: 0 20px 50px -12px rgba(11, 13, 18, 0.12);
+}
+
+/* Theme 03: Dark Luxury */
+[data-theme='dark'] {
+  --ss-bg: #09090b;
+  --ss-surface: #131317;
+  --ss-surface-elevated: #1c1c22;
+  --ss-border: #272730;
+  --ss-text: #f6f5f2;
+  --ss-text-muted: #9ca3af;
+  --ss-font-display: 'Playfair Display', Georgia, serif;
+  --ss-font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --ss-shadow-card: 0 12px 35px -10px rgba(0, 0, 0, 0.55);
+  --ss-shadow-elevated: 0 28px 70px -15px rgba(0, 0, 0, 0.75);
+}
+
+/* Accent Color Presets */
+[data-accent='bronze'] {
+  --ss-accent: #9a6b4c;
+  --ss-accent-contrast: #ffffff;
+  --ss-accent-soft: rgba(154, 107, 76, 0.14);
+}
+[data-accent='obsidian'] {
+  --ss-accent: #18181b;
+  --ss-accent-contrast: #ffffff;
+  --ss-accent-soft: rgba(24, 24, 27, 0.1);
+}
+[data-theme='dark'][data-accent='obsidian'] {
+  --ss-accent: #f4f4f5;
+  --ss-accent-contrast: #09090b;
+  --ss-accent-soft: rgba(244, 244, 245, 0.14);
+}
+[data-accent='gold'] {
+  --ss-accent: #c89d47;
+  --ss-accent-contrast: #09090b;
+  --ss-accent-soft: rgba(200, 157, 71, 0.15);
+}
+[data-accent='emerald'] {
+  --ss-accent: #1b6b52;
+  --ss-accent-contrast: #ffffff;
+  --ss-accent-soft: rgba(27, 107, 82, 0.14);
+}
+[data-accent='cobalt'] {
+  --ss-accent: #2554e8;
+  --ss-accent-contrast: #ffffff;
+  --ss-accent-soft: rgba(37, 84, 232, 0.14);
+}
+[data-accent='crimson'] {
+  --ss-accent: #b8323e;
+  --ss-accent-contrast: #ffffff;
+  --ss-accent-soft: rgba(184, 50, 62, 0.14);
+}
+
+/* Card Radius Options */
+[data-radius='sharp'] {
+  --ss-radius-card: 2px;
+  --ss-radius-btn: 4px;
+}
+[data-radius='soft'] {
+  --ss-radius-card: 12px;
+  --ss-radius-btn: 9999px;
+}
+[data-radius='rounded'] {
+  --ss-radius-card: 22px;
+  --ss-radius-btn: 9999px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--ss-font-sans);
+    background-color: var(--ss-bg);
+    color: var(--ss-text);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--ss-bg);
+    color: var(--ss-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--ss-font-display);
+  }
+}
+
+.ss-card {
+  background-color: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius-card);
+  box-shadow: var(--ss-shadow-card);
+}
+
+.ss-elevated {
+  background-color: var(--ss-surface-elevated);
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius-card);
+}
+
+.ss-btn-primary {
+  background-color: var(--ss-accent);
+  color: var(--ss-accent-contrast);
+  border-radius: var(--ss-radius-btn);
+}
+
+.ss-btn-outline {
+  border: 1px solid var(--ss-border);
+  color: var(--ss-text);
+  border-radius: var(--ss-radius-btn);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
