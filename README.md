@@ -599,7 +599,7 @@ Licensed under the MIT License.
 
 # 👨‍💻 Author
 
-### Arpitha Medarametla
+### Arpitha Medharametla
 
 Software Engineer | Full Stack Developer | AI Enthusiast
 
